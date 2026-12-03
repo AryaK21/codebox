@@ -1,0 +1,24 @@
+// Usage: node e2e.js [baseUrl]  -- end-to-end API check against a running server (admin pw: $ADMIN_PASSWORD or 'admin')
+import { readFileSync } from 'node:fs';
+const B = process.argv[2] || 'http://localhost:3000', A = process.env.ADMIN_PASSWORD || 'admin';
+const j = async (m, u, body, h = {}) => { const r = await fetch(B + u, { method: m, headers: { 'content-type': 'application/json', ...h }, body: body && JSON.stringify(body) }); return { s: r.status, ...(await r.json().catch(() => ({}))) }; };
+const ad = { 'x-admin': A };
+const c = await j('POST', '/api/admin/contests', { name: 'e2e', durationMin: 1, problems: ['array-sum', 'count-primes'] }, ad);
+console.log('room', c.code);
+const p1 = await j('POST', '/api/join', { code: c.code, name: 'alice' }), p2 = await j('POST', '/api/join', { code: c.code, name: 'bob' });
+console.log('dup name ->', (await j('POST', '/api/join', { code: c.code, name: 'alice' })).s);
+console.log('problems before start ->', (await j('GET', '/api/problems', null, { 'x-token': p1.token })).s);
+await j('POST', `/api/admin/contests/${c.code}/start`, {}, ad);
+const ps = await j('GET', '/api/problems', null, { 'x-token': p1.token });
+console.log('problems:', ps.problems.map((p) => p.slug), 'samples', ps.problems[0].samples.length, 'hidden leaked?', JSON.stringify(ps).includes('"tests"'));
+const ref = (s) => readFileSync(`../problems/${s}/ref.c`, 'utf8');
+await j('POST', '/api/submit', { problem: 'array-sum', code: ref('array-sum') }, { 'x-token': p1.token });
+await j('POST', '/api/submit', { problem: 'array-sum', code: '#include <stdio.h>\nint main(){puts("1");}' }, { 'x-token': p2.token });
+console.log('rate limit ->', (await j('POST', '/api/submit', { problem: 'array-sum', code: ref('array-sum') }, { 'x-token': p1.token })).s);
+const run = await j('POST', '/api/run', { problem: 'count-primes', code: ref('count-primes') }, { 'x-token': p2.token });
+console.log('run', run.verdict, run.results.length);
+await new Promise((r) => setTimeout(r, 1500));
+const b = await j('GET', `/api/board/${c.code}`);
+console.log(b.rows.map((r) => `${r.rank}. ${r.name} ${r.points}pts pen=${r.penalty}`));
+await j('POST', `/api/admin/contests/${c.code}/end`, {}, ad);
+console.log('submit after end ->', (await j('POST', '/api/submit', { problem: 'array-sum', code: 'x' }, { 'x-token': p1.token })).s);

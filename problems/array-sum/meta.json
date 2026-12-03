@@ -1,0 +1,8 @@
+{
+ "slug": "array-sum",
+ "title": "Array Sum",
+ "points": 100,
+ "difficulty": "easy",
+ "cpu": 2,
+ "memMb": 256
+}

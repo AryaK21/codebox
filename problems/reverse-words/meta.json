@@ -1,0 +1,8 @@
+{
+ "slug": "reverse-words",
+ "title": "Reverse Words",
+ "points": 100,
+ "difficulty": "easy",
+ "cpu": 2,
+ "memMb": 256
+}

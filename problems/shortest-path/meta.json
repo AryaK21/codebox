@@ -1,0 +1,8 @@
+{
+ "slug": "shortest-path",
+ "title": "Shortest Path",
+ "points": 300,
+ "difficulty": "hard",
+ "cpu": 2,
+ "memMb": 256
+}

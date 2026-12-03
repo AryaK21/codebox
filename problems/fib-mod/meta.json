@@ -1,0 +1,8 @@
+{
+ "slug": "fib-mod",
+ "title": "Fibonacci Mod",
+ "points": 100,
+ "difficulty": "hard",
+ "cpu": 2,
+ "memMb": 256
+}

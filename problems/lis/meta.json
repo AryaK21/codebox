@@ -1,0 +1,8 @@
+{
+ "slug": "lis",
+ "title": "Longest Increasing Subsequence",
+ "points": 200,
+ "difficulty": "medium",
+ "cpu": 2,
+ "memMb": 256
+}

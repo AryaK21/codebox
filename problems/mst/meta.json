@@ -1,0 +1,8 @@
+{
+ "slug": "mst",
+ "title": "Minimum Spanning Tree",
+ "points": 300,
+ "difficulty": "hard",
+ "cpu": 2,
+ "memMb": 256
+}

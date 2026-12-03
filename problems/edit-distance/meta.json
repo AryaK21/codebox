@@ -1,0 +1,8 @@
+{
+ "slug": "edit-distance",
+ "title": "Edit Distance",
+ "points": 200,
+ "difficulty": "medium",
+ "cpu": 2,
+ "memMb": 256
+}

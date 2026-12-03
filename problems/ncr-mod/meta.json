@@ -1,0 +1,8 @@
+{
+ "slug": "ncr-mod",
+ "title": "Binomial Coefficients",
+ "points": 300,
+ "difficulty": "hard",
+ "cpu": 2,
+ "memMb": 256
+}

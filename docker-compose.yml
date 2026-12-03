@@ -1,0 +1,20 @@
+# Local/event run:   ADMIN_PASSWORD=... docker compose --profile localdb up --build
+# With Supabase:     set DATABASE_URL in .env and run:  docker compose up --build   (no localdb profile)
+services:
+  codebox:
+    build: .
+    privileged: true          # required by isolate (cgroups + namespaces). Dedicated machine only.
+    cgroup: host
+    ports: ["3000:3000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD (8+ chars)}
+      DATABASE_URL: ${DATABASE_URL:-postgres://postgres:postgres@db:5432/codebox}
+    restart: unless-stopped
+  db:
+    profiles: [localdb]
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: codebox }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    restart: unless-stopped
+volumes: { pgdata: {} }

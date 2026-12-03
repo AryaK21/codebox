@@ -1,0 +1,8 @@
+{
+ "slug": "count-primes",
+ "title": "Count Primes",
+ "points": 100,
+ "difficulty": "medium",
+ "cpu": 2,
+ "memMb": 256
+}

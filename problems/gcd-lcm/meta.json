@@ -1,0 +1,8 @@
+{
+ "slug": "gcd-lcm",
+ "title": "GCD and LCM",
+ "points": 100,
+ "difficulty": "easy",
+ "cpu": 2,
+ "memMb": 256
+}
